@@ -1,42 +1,30 @@
+import fs from 'fs';
+import path from 'path';
 import type { DIDDocument } from './types';
 
-const GITHUB_OWNER = 'gfranistaken';
-const GITHUB_REPO = 'did-data';
-const GITHUB_BRANCH = 'master';
-const DID_DIRECTORY = 'dids';
+// Populated by scripts/fetch-data.mjs (runs automatically via the prebuild hook).
+const DATA_DIR = path.join(process.cwd(), 'src', 'data');
+
+let cache: DIDDocument[] | null = null;
 
 export async function fetchAllDIDs(): Promise<DIDDocument[]> {
-  if (process.env.NODE_ENV === 'development') {
-    const fs = await import('fs');
-    const path = await import('path');
-    const dataDir = path.join(process.cwd(), 'src', 'data');
-    const files = fs.readdirSync(dataDir).filter((f: string) => f.endsWith('.json'));
-    return files.map((f: string) => {
-      const raw = fs.readFileSync(path.join(dataDir, f), 'utf-8');
-      const did = JSON.parse(raw) as DIDDocument;
-      did._filename = f;
-      return did;
-    });
+  if (cache) return cache;
+
+  if (!fs.existsSync(DATA_DIR)) {
+    throw new Error(
+      `DID data directory not found at ${DATA_DIR}. ` +
+      `Run "node scripts/fetch-data.mjs" to download it from the did-data repo.`
+    );
   }
 
-  const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DID_DIRECTORY}?ref=${GITHUB_BRANCH}`;
-  const res = await fetch(apiUrl, {
-    headers: { 'Accept': 'application/vnd.github.v3+json' },
+  const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json'));
+  const dids = files.map(f => {
+    const raw = fs.readFileSync(path.join(DATA_DIR, f), 'utf-8');
+    // Some data files begin with a UTF-8 BOM, which JSON.parse rejects.
+    const did = JSON.parse(raw.replace(/^﻿/, '')) as DIDDocument;
+    did._filename = f;
+    return did;
   });
-
-  if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
-
-  const files: { name: string; download_url: string }[] = await res.json() as { name: string; download_url: string }[];
-  const jsonFiles = files.filter(f => f.name.endsWith('.json'));
-
-  const dids = await Promise.all(
-    jsonFiles.map(async (file) => {
-      const raw = await fetch(file.download_url);
-      const did = await raw.json() as DIDDocument;
-      did._filename = file.name;
-      return did;
-    })
-  );
 
   const slugs = dids.map(d => d.slug);
   const dupes = slugs.filter((s, i) => slugs.indexOf(s) !== i);
@@ -44,6 +32,7 @@ export async function fetchAllDIDs(): Promise<DIDDocument[]> {
     throw new Error(`Duplicate slugs detected: ${dupes.join(', ')}`);
   }
 
+  cache = dids;
   return dids;
 }
 
