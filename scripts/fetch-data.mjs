@@ -53,4 +53,30 @@ for (const f of files) {
 }
 fs.rmSync(cloneDir, { recursive: true, force: true });
 
+// Extract base64-embedded figure images into public/figures/ and point the
+// JSON at the static file instead. Left inline, the data URIs get baked into
+// every prerendered page, producing HTML files past Cloudflare's 25 MiB limit.
+const FIGURES_DIR = path.join(process.cwd(), 'public', 'figures');
+fs.rmSync(FIGURES_DIR, { recursive: true, force: true });
+fs.mkdirSync(FIGURES_DIR, { recursive: true });
+let extracted = 0;
+for (const f of files) {
+  const jsonPath = path.join(DEST, f);
+  const raw = fs.readFileSync(jsonPath, 'utf-8');
+  const did = JSON.parse(raw.replace(/^﻿/, ''));
+  if (!Array.isArray(did.figures)) continue;
+  let changed = false;
+  did.figures.forEach((fig, i) => {
+    const m = /^data:image\/(\w+);base64,(.*)$/s.exec(fig?.image_data ?? '');
+    if (!m) return;
+    const name = `${did.slug}-fig-${String(fig.number ?? i + 1).replace(/[^\w.-]/g, '_')}.${m[1]}`;
+    fs.writeFileSync(path.join(FIGURES_DIR, name), Buffer.from(m[2], 'base64'));
+    fig.image_data = `/figures/${name}`;
+    changed = true;
+    extracted++;
+  });
+  if (changed) fs.writeFileSync(jsonPath, JSON.stringify(did, null, 2));
+}
+
 console.log(`Fetched ${files.length} DID documents into src/data`);
+console.log(`Extracted ${extracted} embedded figure images into public/figures`);
