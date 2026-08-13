@@ -17,12 +17,15 @@ export async function fetchAllDIDs(): Promise<DIDDocument[]> {
     );
   }
 
-  const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json'));
+  // Recursive: works whether the data is flat or sharded into subdirectories.
+  const files = (fs.readdirSync(DATA_DIR, { recursive: true }) as string[])
+    .filter(f => f.endsWith('.json'));
   const dids = files.map(f => {
     const raw = fs.readFileSync(path.join(DATA_DIR, f), 'utf-8');
     // Some data files begin with a UTF-8 BOM, which JSON.parse rejects.
     const did = JSON.parse(raw.replace(/^﻿/, '')) as DIDDocument;
-    did._filename = f;
+    // Path relative to dids/ in the source repo (forward slashes for URLs).
+    did._filename = f.split(path.sep).join('/');
     return did;
   });
 

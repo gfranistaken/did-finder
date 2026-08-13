@@ -37,7 +37,10 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
 }
 
 const srcDir = path.join(cloneDir, SUBDIR);
-const files = fs.readdirSync(srcDir).filter((f) => f.endsWith('.json'));
+// Recursive: works whether dids/ is flat or sharded into subdirectories.
+const files = fs
+  .readdirSync(srcDir, { recursive: true })
+  .filter((f) => f.endsWith('.json'));
 if (files.length === 0) {
   throw new Error(`No JSON files found in ${REPO_URL}/${SUBDIR} on branch ${BRANCH}`);
 }
@@ -45,6 +48,7 @@ if (files.length === 0) {
 fs.rmSync(DEST, { recursive: true, force: true });
 fs.mkdirSync(DEST, { recursive: true });
 for (const f of files) {
+  fs.mkdirSync(path.dirname(path.join(DEST, f)), { recursive: true });
   fs.copyFileSync(path.join(srcDir, f), path.join(DEST, f));
 }
 fs.rmSync(cloneDir, { recursive: true, force: true });
