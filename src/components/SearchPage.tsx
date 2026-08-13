@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { DIDSummary } from '@/lib/types';
 
@@ -10,8 +10,6 @@ interface Props {
   dids: DIDSummary[];
 }
 
-const FILTERS = ['ADMN', 'DRPR', 'IPSC', 'MGMT', 'MISC', 'MNTY', 'NDTI', 'PSSS', 'QCIC', 'SAFT', 'SDMP', 'SESS', 'STDZ', 'TMSS'];
-
 function didType(documentNumber: string): string {
   return documentNumber.split('-')[1] ?? '';
 }
@@ -20,6 +18,12 @@ export default function SearchPage({ dids }: Props) {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
+
+  // Derived from the data so new DID types get a pill automatically.
+  const filters = useMemo(
+    () => Array.from(new Set(dids.map((d) => didType(d.document_number)))).filter(Boolean).sort(),
+    [dids]
+  );
 
   const hasQuery = query.length >= 2;
   const searched = hasQuery ? searchDIDs(query, dids) : dids;
@@ -119,7 +123,7 @@ export default function SearchPage({ dids }: Props) {
       {/* Filter pills */}
       <div style={{ width: '100%', maxWidth: 1080, padding: '10px 24px 0' }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {FILTERS.map((f) => {
+          {filters.map((f) => {
             const isActive = activeFilter === f;
             return (
               <button
