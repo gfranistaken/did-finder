@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import type { DIDSummary } from '@/lib/types';
+import type { DIDSummary, SearchIndex } from '@/lib/types';
 
 import { searchDIDs } from '@/lib/search';
 
@@ -19,6 +19,19 @@ export default function SearchPage({ dids }: Props) {
   const [focused, setFocused] = useState(false);
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
 
+  // Full-text index is too large to embed in the page; fetch it once,
+  // on the first keystroke. Until it arrives, search covers number/title/summary.
+  const [index, setIndex] = useState<SearchIndex | null>(null);
+  const indexRequested = useRef(false);
+  const ensureIndex = () => {
+    if (indexRequested.current) return;
+    indexRequested.current = true;
+    fetch('/search-index.json')
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))
+      .then(setIndex)
+      .catch(() => { indexRequested.current = false; });
+  };
+
   // Derived from the data so new DID types get a pill automatically.
   const filters = useMemo(
     () => Array.from(new Set(dids.map((d) => didType(d.document_number)))).filter(Boolean).sort(),
@@ -26,7 +39,7 @@ export default function SearchPage({ dids }: Props) {
   );
 
   const hasQuery = query.length >= 2;
-  const searched = hasQuery ? searchDIDs(query, dids) : dids;
+  const searched = hasQuery ? searchDIDs(query, dids, index) : dids;
   const results = activeFilter
     ? searched.filter((d) => didType(d.document_number) === activeFilter)
     : searched;
@@ -87,7 +100,7 @@ export default function SearchPage({ dids }: Props) {
             type="text"
             placeholder="Search by document number, title, or keyword..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { ensureIndex(); setQuery(e.target.value); }}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             autoFocus

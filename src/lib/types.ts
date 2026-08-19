@@ -68,5 +68,7 @@ export interface DIDSummary {
   summary: string;
   approval_date: string;
   preparing_activity: string;
-  _searchText: string;
 }
+
+// slug -> full-text search blob, served as /search-index.json.
+export type SearchIndex = Record<string, string>;
