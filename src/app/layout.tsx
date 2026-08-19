@@ -18,6 +18,20 @@ export const metadata: Metadata = {
     url: 'https://didfinder.com',
     siteName: 'DIDfinder',
     type: 'website',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'DIDfinder — Open Source Data Item Descriptions',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DIDfinder — Open Source Data Item Descriptions',
+    description: 'Search, browse, and export DoD Data Item Descriptions.',
+    images: ['/og.png'],
   },
 };
 
