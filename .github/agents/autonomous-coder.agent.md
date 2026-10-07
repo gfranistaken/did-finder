@@ -1,5 +1,5 @@
 ---
-description: "Autonomous coding agent. Use when: implementing features, fixing bugs, refactoring code, searching the codebase, reading or editing files, running terminal commands, inspecting project structure, fetching documentation, or any hands-on coding task. Modeled after the Claude Agent SDK autonomous tool loop."
+description: "Autonomous coding agent. Use when: implementing features, fixing bugs, refactoring code, searching the codebase, reading or editing files, running terminal commands, inspecting project structure, fetching documentation, or any hands-on coding task."
 name: "Autonomous Coder"
 tools: [read, edit, execute, search, web, todo]
 argument-hint: "Describe the coding task (e.g. 'Fix the login bug in auth.js' or 'Add dark mode support')"
