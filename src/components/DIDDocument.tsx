@@ -34,7 +34,7 @@ export default function DIDDocument({ did }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 dark:bg-[#0b0f14] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-slate-50/70 text-slate-900 dark:bg-[#0b0f14] dark:text-slate-100">
       <SiteHeader onOpenMobileMenu={() => setMobileOpen(true)} />
 
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-8 px-4 sm:px-6 lg:px-8">
@@ -81,8 +81,8 @@ export default function DIDDocument({ did }: Props) {
             </a>
           </div>
 
-          {/* Main Document Sheet */}
-          <article className="print-doc did-doc-body rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/40 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+          {/* Main Document Sheet (elevated tactile paper) */}
+          <article className="print-doc did-doc-body rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] dark:border-slate-700/70 dark:bg-[#151b23] dark:shadow-lg text-sm leading-relaxed text-slate-800 dark:text-slate-200">
             {/* Header */}
             <div className="mb-10">
               <div className="inline-block rounded-md bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70 mb-3">
