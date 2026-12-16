@@ -17,83 +17,33 @@ export default function ExportDropdown({ did }: Props) {
   };
 
   return (
-    <div style={{ position: 'relative' }} onClick={(e) => { if (open) { e.stopPropagation(); setOpen(false); } }}>
+    <div className="relative" onClick={(e) => { if (open) { e.stopPropagation(); setOpen(false); } }}>
       <button
+        type="button"
         onClick={(e) => { e.stopPropagation(); setOpen(!open); }}
-        style={{
-          fontSize: 12.5,
-          color: '#B0AA9E',
-          background: 'none',
-          padding: '6px 12px',
-          border: 'none',
-          borderRadius: 6,
-          cursor: 'pointer',
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          fontFamily: 'var(--font-sans)',
-          fontWeight: 450,
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--ink)'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.color = '#B0AA9E'; }}
+        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
       >
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-          <path d="M7 1v8m0 0L4 6.5M7 9l3-2.5M2 12h10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7 1v8m0 0L4 6.5M7 9l3-2.5M2 12h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        Export
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ marginLeft: 2 }}>
-          <path d="M3 4l2 2 2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        <span>Export</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M3 4l2 2 2-2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
       {open && (
-        <div style={{
-          position: 'absolute',
-          top: 'calc(100% + 4px)',
-          right: 0,
-          background: '#FFFFFF',
-          border: '1px solid #E0DDD6',
-          borderRadius: 8,
-          padding: 4,
-          zIndex: 10,
-          minWidth: 152,
-          boxShadow: '0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03)',
-        }}>
-          {[
-            {
-              label: 'PDF',
-              icon: 'M3 1h5l3 3v8a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z M8 1v3h3 M5 8h4 M5 10h4 M5 6h2',
-              onClick: handlePDF,
-            },
-          ].map((fmt) => (
-            <button
-              key={fmt.label}
-              onClick={fmt.onClick}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                width: '100%',
-                textAlign: 'left',
-                padding: '8px 10px',
-                fontSize: 13,
-                color: 'var(--ink)',
-                background: 'none',
-                border: 'none',
-                borderRadius: 5,
-                cursor: 'pointer',
-                fontFamily: 'var(--font-sans)',
-                fontWeight: 450,
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = '#F8FAFC'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}
-            >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
-                <path d={fmt.icon} stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {fmt.label}
-            </button>
-          ))}
+        <div className="absolute right-0 top-[calc(100%+6px)] z-20 min-w-[152px] rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+          <button
+            type="button"
+            onClick={handlePDF}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="shrink-0">
+              <path d="M3 1h5l3 3v8a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z M8 1v3h3 M5 8h4 M5 10h4 M5 6h2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Export PDF</span>
+          </button>
         </div>
       )}
     </div>

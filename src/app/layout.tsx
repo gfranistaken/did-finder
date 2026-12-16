@@ -10,13 +10,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://didfinder.com'),
-  title: 'DIDfinder — Open Source Data Item Descriptions',
-  description: 'A community-maintained, machine-readable repository of DoD Data Item Descriptions. Search, browse, and export defense DIDs.',
+  title: 'DIDfinder.com — Open Source Data Item Descriptions',
+  description:
+    'A community-maintained, machine-readable repository of DoD Data Item Descriptions (DIDs). Search, browse, and export defense DIDs — sister site to WorkStatement.com.',
   openGraph: {
-    title: 'DIDfinder — Open Source Data Item Descriptions',
+    title: 'DIDfinder.com — Open Source Data Item Descriptions',
     description: 'Search, browse, and export DoD Data Item Descriptions.',
     url: 'https://didfinder.com',
-    siteName: 'DIDfinder',
+    siteName: 'DIDfinder.com',
     type: 'website',
     images: [
       {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DIDfinder — Open Source Data Item Descriptions',
+    title: 'DIDfinder.com — Open Source Data Item Descriptions',
     description: 'Search, browse, and export DoD Data Item Descriptions.',
     images: ['/og.png'],
   },
@@ -37,8 +38,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              try {
+                const t = localStorage.getItem('df-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (t === 'dark' || (!t && prefersDark)) {
+                  document.documentElement.classList.add('dark');
+                }
+              } catch {}
+            })();`,
+          }}
+        />
+      </head>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-white text-slate-900 dark:bg-[#0b0f14] dark:text-slate-100 antialiased`}>
         {children}
       </body>
     </html>

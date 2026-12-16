@@ -1,28 +1,49 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'SF Mono', Menlo, Consolas, monospace;
-  --bg-warm: #FFFFFF;
-  --sidebar-bg: #F8FAFC;
-  --ink: #0F172A;
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg-warm: #ffffff;
+  --sidebar-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --ink: #0f172a;
   --ink-body: #334155;
+  --ink-muted: #64748b;
   --accent: #059669;
-  --rule: #E2E8F0;
-  --rule-light: #F1F5F9;
+  --rule: #e2e8f0;
+  --rule-light: #f1f5f9;
+}
+
+.dark {
+  --bg-warm: #0b0f14;
+  --sidebar-bg: #0f141b;
+  --surface: #111827;
+  --surface-subtle: #0f172a;
+  --ink: #f8fafc;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #34d399;
+  --rule: #1e293b;
+  --rule-light: #1e293b;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-geist-mono), 'SF Mono', Menlo, Consolas, monospace;
   margin: 0;
   background: var(--bg-warm);
   font-family: var(--font-sans);
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #D4E6FA;
+  background: rgba(16, 185, 129, 0.2);
 }
 
 *,
@@ -31,29 +52,31 @@ body {
   box-sizing: border-box;
 }
 
-::placeholder {
-  color: #B0AA9E;
+/* Thin Mintlify-style scrollbars */
+.df-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.df-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.df-scroll::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 9999px;
 }
 
-/* ── Document body responsive padding ── */
+/* Document body responsive padding */
 .did-doc-body {
-  padding: 64px 80px 72px;
+  padding: 40px 48px 56px;
 }
 
 @media (max-width: 640px) {
   .did-doc-body {
-    padding: 32px 20px 48px;
-  }
-  .did-nav-inner {
-    padding: 0 16px !important;
+    padding: 24px 18px 40px;
   }
 }
 
-a {
-  transition: color 0.1s;
-}
-
-/* ── Print styles ── */
+/* Print styles */
 @media print {
   @page {
     size: letter;
@@ -64,25 +87,27 @@ a {
     display: none !important;
   }
 
-  body {
+  body,
+  .dark body {
     background: white !important;
+    color: #0f172a !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Remove card chrome — document fills the page */
   .print-doc {
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;
+    border: none !important;
     border-radius: 0 !important;
     background: white !important;
+    color: #0f172a !important;
     font-size: 10.5pt !important;
     line-height: 1.65 !important;
   }
 
-  /* Scale headings for print */
   .print-doc h1 {
     font-size: 22pt !important;
     letter-spacing: -0.025em !important;
@@ -90,46 +115,17 @@ a {
     margin-bottom: 10pt !important;
   }
 
-  /* Document number stamp */
-  .print-doc .print-docnum {
-    font-size: 9pt !important;
-    letter-spacing: 0.06em !important;
-    margin-bottom: 10pt !important;
-    color: #2E7AC8 !important;
-  }
-
-  /* Section dividers */
-  .print-doc [style*='borderTop'] {
-    border-top-color: #C8C4BC !important;
-  }
-  .print-doc [style*='borderBottom'] {
-    border-bottom-color: #C8C4BC !important;
-  }
-  .print-doc [style*='borderLeft: \'1px solid'] {
-    border-left-color: #C8C4BC !important;
-  }
-
-  /* Distribution statement banner */
-  .print-doc [style*='borderLeft: \'3px solid'] {
-    background: #EEF4FB !important;
-    border-left-color: #2E7AC8 !important;
-    color: #1A3D5C !important;
-  }
-
-  /* Prevent orphan section headings */
-  h2 {
+  .print-doc h2 {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  /* Prevent breaking inside individual requirements */
   .print-doc > div > div {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  /* Override accent color to print-safe blue */
   * {
-    --accent: #2E7AC8 !important;
+    --accent: #059669 !important;
   }
 }

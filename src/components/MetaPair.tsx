@@ -4,25 +4,18 @@ interface Props {
 }
 
 export default function MetaPair({ label, value }: Props) {
-  const display = (!value || value === 'N/A' || value === '') ? '—' : value;
+  const display = !value || value === 'N/A' || value === '' ? '—' : value;
   const isEmpty = display === '—';
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{
-        fontSize: 11,
-        fontWeight: 500,
-        color: '#AAA59C',
-        letterSpacing: '0.03em',
-        fontFamily: 'var(--font-sans)',
-      }}>
+    <div className="flex flex-col gap-0.5">
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
         {label}
       </span>
-      <span style={{
-        fontSize: 13.5,
-        fontWeight: 450,
-        color: isEmpty ? '#C4BFB6' : '#4A4640',
-        fontFamily: 'var(--font-sans)',
-      }}>
+      <span
+        className={`text-[13.5px] font-medium ${
+          isEmpty ? 'text-slate-300 dark:text-slate-600' : 'text-slate-800 dark:text-slate-200'
+        }`}
+      >
         {display}
       </span>
     </div>

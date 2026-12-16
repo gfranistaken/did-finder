@@ -10,53 +10,31 @@ export default function Requirement({ req, depth = 0 }: Props) {
   const hasChildren = req.children && req.children.length > 0;
 
   return (
-    <div style={{ marginTop: isTopLevel ? 32 : 0 }}>
-      <div style={{
-        display: 'flex',
-        gap: 0,
-        alignItems: 'flex-start',
-        paddingLeft: depth > 0 ? 20 : 0,
-        marginLeft: depth > 0 ? (depth - 1) * 20 + 16 : 0,
-        borderLeft: depth > 0 ? '1.5px solid #E0DDD6' : 'none',
-        paddingTop: depth > 0 ? 10 : 0,
-        paddingBottom: depth > 0 && !hasChildren ? 2 : 0,
-      }}>
-        <div style={{ lineHeight: 1.72, fontSize: isTopLevel ? 15 : 14.5 }}>
-          <span style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: isTopLevel ? 13.5 : 12.5,
-            fontWeight: 500,
-            color: isTopLevel ? 'var(--accent)' : '#A09A90',
-            marginRight: 10,
-            display: 'inline-block',
-            minWidth: isTopLevel ? 20 : 0,
-            letterSpacing: '0.01em',
-          }}>
+    <div className={isTopLevel ? 'mt-7 first:mt-2' : ''}>
+      <div
+        className={`flex items-start ${depth > 0 ? 'border-l border-slate-200 dark:border-slate-800 pl-5 pt-2.5' : ''}`}
+        style={depth > 0 ? { marginLeft: (depth - 1) * 18 + 12 } : undefined}
+      >
+        <div className={`leading-relaxed ${isTopLevel ? 'text-[14.5px]' : 'text-[14px]'}`}>
+          <span
+            className={`font-mono font-semibold mr-2.5 inline-block ${
+              isTopLevel
+                ? 'text-[13px] text-emerald-700 dark:text-emerald-400 min-w-[20px]'
+                : 'text-[12px] text-slate-400 dark:text-slate-500'
+            }`}
+          >
             {req.number}
           </span>
-          <span style={{
-            fontWeight: isTopLevel ? 600 : 550,
-            color: 'var(--ink)',
-            letterSpacing: '-0.008em',
-          }}>
+          <span className={`${isTopLevel ? 'font-semibold' : 'font-medium'} text-slate-900 dark:text-white`}>
             {req.title}
           </span>
           {req.content && (
-            <span style={{ fontWeight: 400, color: '#5C574E', marginLeft: 4 }}>
+            <span className="ml-1.5 font-normal text-slate-600 dark:text-slate-300">
               {req.content}
             </span>
           )}
           {req.asterisk && (
-            <span style={{
-              marginLeft: 6,
-              fontSize: 10,
-              fontWeight: 500,
-              color: '#E8A020',
-              background: '#FEF3E0',
-              padding: '1px 5px',
-              borderRadius: 3,
-              fontFamily: 'var(--font-sans)',
-            }}>
+            <span className="ml-2 inline-block rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-300">
               tailorable
             </span>
           )}
@@ -64,12 +42,10 @@ export default function Requirement({ req, depth = 0 }: Props) {
       </div>
 
       {hasChildren && (
-        <div style={{
-          paddingLeft: depth === 0 ? 0 : 20,
-          marginLeft: depth > 0 ? (depth - 1) * 20 + 16 : 0,
-          borderLeft: depth > 0 ? '1.5px solid #E0DDD6' : 'none',
-          paddingBottom: depth > 0 ? 4 : 0,
-        }}>
+        <div
+          className={depth > 0 ? 'border-l border-slate-200 dark:border-slate-800 pl-5 pb-1' : ''}
+          style={depth > 0 ? { marginLeft: (depth - 1) * 18 + 12 } : undefined}
+        >
           {req.children.map((child) => (
             <Requirement key={child.number} req={child} depth={depth + 1} />
           ))}
