@@ -3,13 +3,13 @@
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'SF Mono', Menlo, Consolas, monospace;
-  --bg-warm: #F5F1EB;
-  --sidebar-bg: #EDE9E1;
-  --ink: #302D28;
-  --ink-body: #504A40;
-  --accent: #61AAF2;
-  --rule: #D8D2C6;
-  --rule-light: #E8E3DA;
+  --bg-warm: #FFFFFF;
+  --sidebar-bg: #F8FAFC;
+  --ink: #0F172A;
+  --ink-body: #334155;
+  --accent: #059669;
+  --rule: #E2E8F0;
+  --rule-light: #F1F5F9;
 }
 
 body {

@@ -94,7 +94,7 @@ export default function DIDDocument({ did }: Props) {
             </svg>
             Source
           </a>
-          <div style={{ width: 1, height: 16, background: '#DDD8CE' }} />
+          <div style={{ width: 1, height: 16, background: '#E2E8F0' }} />
           <ExportDropdown did={did} />
         </div>
       </div>
@@ -103,7 +103,7 @@ export default function DIDDocument({ did }: Props) {
       <div className="print-doc did-doc-body" style={{
         maxWidth: 1080,
         margin: '0 auto 80px',
-        background: '#FFFEFA',
+        background: '#FFFFFF',
         boxShadow: '0 0 0 1px rgba(0,0,0,0.04), 0 2px 12px rgba(0,0,0,0.03)',
         borderRadius: 3,
         fontFamily: 'var(--font-sans)',
@@ -205,7 +205,7 @@ export default function DIDDocument({ did }: Props) {
                     fontSize: 12.5,
                     fontWeight: 450,
                     color: '#7A756C',
-                    background: '#F2EFEA',
+                    background: '#F8FAFC',
                     padding: '4px 10px',
                     borderRadius: 4,
                   }}>
@@ -229,7 +229,7 @@ export default function DIDDocument({ did }: Props) {
                     fontSize: 12.5,
                     fontWeight: 450,
                     color: '#7A756C',
-                    background: '#F2EFEA',
+                    background: '#F8FAFC',
                     padding: '4px 10px',
                     borderRadius: 4,
                   }}>

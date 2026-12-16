@@ -84,7 +84,7 @@ export default function SearchPage({ dids }: Props) {
           alignItems: 'center',
           gap: 10,
           padding: '13px 16px',
-          background: '#FFFEFA',
+          background: '#FFFFFF',
           borderRadius: 8,
           border: focused ? '1.5px solid var(--accent)' : '1.5px solid #DDD8CE',
           boxShadow: focused
@@ -241,7 +241,7 @@ export default function SearchPage({ dids }: Props) {
         left: 0,
         right: 0,
         padding: '10px 24px',
-        background: 'rgba(251,248,242,0.88)',
+        background: 'rgba(255,255,255,0.88)',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         borderTop: '1px solid #E8E3DA',

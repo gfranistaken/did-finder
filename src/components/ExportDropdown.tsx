@@ -51,7 +51,7 @@ export default function ExportDropdown({ did }: Props) {
           position: 'absolute',
           top: 'calc(100% + 4px)',
           right: 0,
-          background: '#FFFEFA',
+          background: '#FFFFFF',
           border: '1px solid #E0DDD6',
           borderRadius: 8,
           padding: 4,
@@ -85,7 +85,7 @@ export default function ExportDropdown({ did }: Props) {
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 450,
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = '#F2EFEA'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = '#F8FAFC'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
