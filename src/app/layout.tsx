@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: 'DIDfinder.com — Open Source Data Item Descriptions',
   description:
     'A community-maintained, machine-readable repository of DoD Data Item Descriptions (DIDs). Search, browse, and export defense DIDs — sister site to WorkStatement.com.',
+  icons: {
+    icon: '/didfinder-favicon.svg',
+  },
   openGraph: {
     title: 'DIDfinder.com — Open Source Data Item Descriptions',
     description: 'Search, browse, and export DoD Data Item Descriptions.',

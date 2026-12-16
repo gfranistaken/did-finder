@@ -64,15 +64,12 @@ export default function SiteHeader({ onFocusSearch, onOpenMobileMenu }: Props) {
             </button>
           )}
 
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center group" aria-label="DIDfinder.com home">
             <img
-              src="/DID_Registry_Icon.svg"
-              alt=""
-              className="h-6 w-6 rounded-md transition-opacity group-hover:opacity-85"
+              src="/didfinder-logo.svg"
+              alt="didfinder.com"
+              className="h-[20px] w-auto dark:invert transition-opacity group-hover:opacity-80"
             />
-            <span className="font-semibold tracking-tight text-slate-900 dark:text-white text-[15.5px]">
-              didfinder<span className="text-emerald-600 dark:text-emerald-400">.com</span>
-            </span>
           </Link>
         </div>
 
