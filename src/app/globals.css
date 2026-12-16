@@ -2,6 +2,21 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  /* Earthy Sage / Pine palette matching WorkStatement.com */
+  --color-emerald-50: #f4f7f5;
+  --color-emerald-100: #e4ece7;
+  --color-emerald-200: #cad9d0;
+  --color-emerald-300: #a3beaf;
+  --color-emerald-400: #84a98c;
+  --color-emerald-500: #5e8271;
+  --color-emerald-600: #4a6b5d;
+  --color-emerald-700: #3d594d;
+  --color-emerald-800: #334940;
+  --color-emerald-900: #2a3c35;
+  --color-emerald-950: #17221e;
+}
+
 :root {
   --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -12,7 +27,7 @@
   --ink: #0f172a;
   --ink-body: #334155;
   --ink-muted: #64748b;
-  --accent: #059669;
+  --accent: #4a6b5d;
   --rule: #e2e8f0;
   --rule-light: #f1f5f9;
 }
@@ -25,7 +40,7 @@
   --ink: #f8fafc;
   --ink-body: #cbd5e1;
   --ink-muted: #94a3b8;
-  --accent: #34d399;
+  --accent: #84a98c;
   --rule: #1e293b;
   --rule-light: #1e293b;
 }
@@ -43,7 +58,7 @@ body {
 }
 
 ::selection {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(74, 107, 93, 0.2);
 }
 
 *,
@@ -126,6 +141,6 @@ body {
   }
 
   * {
-    --accent: #059669 !important;
+    --accent: #4a6b5d !important;
   }
 }
