@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { DIDDocument as DIDDocumentData } from '@/lib/types';
+import { getPrintDocumentTitle, getPrintFooterText } from '@/lib/export-pdf';
 import Requirement from './Requirement';
 import MetaPair from './MetaPair';
 import ExportDropdown from './ExportDropdown';
@@ -20,7 +21,7 @@ function formatDate(d: string): string {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 border-b border-slate-200/80 dark:border-slate-800 pb-2 mb-4">
+    <h2 className="m-0 text-[12px] font-semibold uppercase tracking-[0.04em] text-slate-400 dark:text-slate-500 print-section-label">
       {children}
     </h2>
   );
@@ -32,15 +33,47 @@ interface Props {
 
 export default function DIDDocument({ did }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [printFooter, setPrintFooter] = useState('');
+
+  useEffect(() => {
+    setPrintFooter(getPrintFooterText());
+    let savedTitle: string | null = null;
+
+    const handleBeforePrint = () => {
+      setPrintFooter(getPrintFooterText());
+      const pdfTitle = getPrintDocumentTitle(did);
+      if (document.title !== pdfTitle) {
+        savedTitle = document.title;
+        document.title = pdfTitle;
+      }
+    };
+
+    const handleAfterPrint = () => {
+      if (savedTitle !== null) {
+        document.title = savedTitle;
+        savedTitle = null;
+      }
+    };
+
+    window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', handleBeforePrint);
+      window.removeEventListener('afterprint', handleAfterPrint);
+      if (savedTitle !== null) {
+        document.title = savedTitle;
+      }
+    };
+  }, [did]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/70 text-slate-900 dark:bg-[#0b0f14] dark:text-slate-100">
+    <div className="print-page-shell min-h-screen flex flex-col bg-slate-50/70 text-slate-900 dark:bg-[#0b0f14] dark:text-slate-100">
       <SiteHeader onOpenMobileMenu={() => setMobileOpen(true)} />
 
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="print-layout-container mx-auto flex w-full max-w-[1440px] flex-1 gap-8 px-4 sm:px-6 lg:px-8">
         <SiteSidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
-        <main className="min-w-0 flex-1 py-6 lg:py-8 max-w-4xl">
+        <main className="print-main min-w-0 flex-1 py-6 lg:py-8 max-w-[1080px]">
           {/* Top Action Bar */}
           <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -81,25 +114,34 @@ export default function DIDDocument({ did }: Props) {
             </a>
           </div>
 
-          {/* Main Document Sheet (elevated tactile paper) */}
-          <article className="print-doc did-doc-body rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] dark:border-slate-700/70 dark:bg-[#151b23] dark:shadow-lg text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+          {/* Main Document Sheet (classic paper layout, wrapped for per-page print margins) */}
+          <table className="print-frame-table w-full border-collapse">
+            <thead className="print-page-spacer-top">
+              <tr>
+                <td><div className="print-spacer-top" /></td>
+              </tr>
+            </thead>
+            <tbody className="print-frame-tbody">
+              <tr className="print-frame-tr">
+                <td className="print-frame-td">
+          <article className="print-doc did-doc-body rounded-[3px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_12px_rgba(0,0,0,0.03)] dark:border dark:border-slate-700/70 dark:bg-[#151b23] dark:shadow-lg text-[14.5px] leading-[1.72] text-slate-900 dark:text-slate-200">
             {/* Header */}
-            <div className="mb-10">
-              <div className="inline-block rounded-md bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70 mb-3">
+            <div className="mb-12">
+              <div className="print-docnum font-mono text-[13px] font-medium tracking-[0.04em] text-emerald-700 dark:text-emerald-400 mb-3.5">
                 {did.document_number}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+              <h1 className="m-0 max-w-[600px] text-[30px] font-semibold leading-[1.2] tracking-[-0.025em] text-slate-900 dark:text-white print-ink">
                 {did.title}
               </h1>
               {did.summary && (
-                <p className="mt-3 text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                <p className="mt-4 mb-0 max-w-[580px] text-[15.5px] font-normal leading-[1.65] text-slate-500 dark:text-slate-400 print-summary">
                   {did.summary}
                 </p>
               )}
             </div>
 
             {/* Metadata Grid */}
-            <div className="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 py-6 border-y border-slate-200/80 dark:border-slate-800 mb-8">
+            <div className="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-5 pt-7 pb-8 border-y border-slate-200/80 dark:border-slate-800 mb-10">
               <MetaPair label="Approval Date" value={formatDate(did.approval_date)} />
               <MetaPair label="AMSC Number" value={did.amsc_number} />
               <MetaPair label="Preparing Activity" value={did.preparing_activity} />
@@ -119,76 +161,92 @@ export default function DIDDocument({ did }: Props) {
             </div>
 
             {/* Distribution Statement */}
-            <div className="mb-8 rounded-r-lg border-l-2 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 px-4 py-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+            <div
+              className={`print-dist-banner mb-10 rounded-r-[4px] border-l-[3px] border-emerald-600 dark:border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30 px-4 py-3 text-[13px] font-[450] leading-[1.6] ${
+                did.distribution_statement
+                  ? 'text-emerald-900 dark:text-emerald-200'
+                  : 'text-slate-400 dark:text-slate-500'
+              }`}
+            >
               {did.distribution_statement || '—'}
             </div>
 
             {/* Supersedes & Related */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+            <div className="flex flex-wrap gap-12 mb-12">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Supersedes</div>
+                <div className="text-[11px] font-medium tracking-[0.03em] text-slate-400 dark:text-slate-500 mb-2">
+                  Supersedes
+                </div>
                 {did.supersedes && did.supersedes.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {did.supersedes.map((s) => (
-                      <span key={s} className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <span
+                        key={s}
+                        className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
+                      >
                         {s}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-slate-400">—</span>
+                  <span className="text-[13px] text-slate-400 dark:text-slate-500">—</span>
                 )}
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Related DIDs</div>
+                <div className="text-[11px] font-medium tracking-[0.03em] text-slate-400 dark:text-slate-500 mb-2">
+                  Related
+                </div>
                 {did.related_dids && did.related_dids.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {did.related_dids.map((r) => (
-                      <span key={r} className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <span
+                        key={r}
+                        className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
+                      >
                         {r}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-slate-400">—</span>
+                  <span className="text-[13px] text-slate-400 dark:text-slate-500">—</span>
                 )}
               </div>
             </div>
 
             {/* Description & Purpose */}
-            <section className="mb-10">
+            <section className="mb-12">
               <SectionLabel>Description &amp; Purpose</SectionLabel>
-              <div className="space-y-3 text-slate-700 dark:text-slate-300">
+              <div className="mt-4 space-y-3 text-[14.5px] text-slate-600 dark:text-slate-300 print-body-text">
                 {did.description_purpose
-                  ? did.description_purpose.split('\n').filter(Boolean).map((para, i) => <p key={i}>{para}</p>)
-                  : <span className="text-slate-400">—</span>}
+                  ? did.description_purpose.split('\n').filter(Boolean).map((para, i) => <p key={i} className="m-0">{para}</p>)
+                  : <span className="text-slate-400 dark:text-slate-500">—</span>}
               </div>
             </section>
 
             {/* Application & Interrelationship */}
-            <section className="mb-10">
+            <section className="mb-12">
               <SectionLabel>Application &amp; Interrelationship</SectionLabel>
-              <div className="space-y-3 text-slate-700 dark:text-slate-300">
+              <div className="mt-4 space-y-3 text-[14.5px] text-slate-600 dark:text-slate-300 print-body-text">
                 {did.application_interrelationship
-                  ? did.application_interrelationship.split('\n').filter(Boolean).map((para, i) => <p key={i}>{para}</p>)
-                  : <span className="text-slate-400">—</span>}
+                  ? did.application_interrelationship.split('\n').filter(Boolean).map((para, i) => <p key={i} className="m-0">{para}</p>)
+                  : <span className="text-slate-400 dark:text-slate-500">—</span>}
               </div>
             </section>
 
             {/* Use & Relationship */}
-            <section className="mb-10">
+            <section className="mb-12">
               <SectionLabel>Use &amp; Relationship</SectionLabel>
-              <div className="space-y-3 text-slate-700 dark:text-slate-300">
+              <div className="mt-4 space-y-3 text-[14.5px] text-slate-600 dark:text-slate-300 print-body-text">
                 {did.use_relationship
-                  ? did.use_relationship.split('\n').filter(Boolean).map((para, i) => <p key={i}>{para}</p>)
-                  : <span className="text-slate-400">—</span>}
+                  ? did.use_relationship.split('\n').filter(Boolean).map((para, i) => <p key={i} className="m-0">{para}</p>)
+                  : <span className="text-slate-400 dark:text-slate-500">—</span>}
               </div>
             </section>
 
             {/* Preparation Instructions */}
-            <section className="mb-10">
+            <section className="mb-12">
               <SectionLabel>Preparation Instructions</SectionLabel>
-              <div className="text-slate-800 dark:text-slate-200">
+              <div className="text-slate-900 dark:text-slate-200">
                 {did.preparation_instructions.map((req) => (
                   <Requirement key={req.number} req={req} depth={0} />
                 ))}
@@ -196,45 +254,45 @@ export default function DIDDocument({ did }: Props) {
             </section>
 
             {/* References */}
-            <section className="mb-10">
+            <section className="mb-12">
               <SectionLabel>References</SectionLabel>
-              <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <div className="mt-4 space-y-1.5 text-[14px] text-slate-600 dark:text-slate-300 print-body-text">
                 {did.references && did.references.length > 0 ? (
                   did.references.map((ref, i) => (
-                    <p key={i}>
+                    <p key={i} className="m-0">
                       {ref.label}{' '}
                       <a
                         href={ref.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-emerald-600 hover:underline dark:text-emerald-400 break-all"
+                        className="text-emerald-700 hover:underline dark:text-emerald-400 break-all print-link"
                       >
                         {ref.url}
                       </a>
                     </p>
                   ))
                 ) : (
-                  <span className="text-slate-400">—</span>
+                  <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </div>
             </section>
 
             {/* Figures */}
             {did.figures && did.figures.length > 0 && (
-              <section className="mb-10">
+              <section className="mb-12">
                 <SectionLabel>Figures</SectionLabel>
-                <div className="space-y-8">
+                <div className="mt-6 flex flex-col gap-10">
                   {did.figures.map((fig) => (
-                    <figure key={fig.number}>
+                    <figure key={fig.number} className="m-0">
                       {fig.image_data && (
                         <img
                           src={fig.image_data}
                           alt={`Figure ${fig.number}: ${fig.caption}`}
-                          className="max-w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
+                          className="block max-w-full h-auto rounded-[4px] border border-slate-200 dark:border-slate-700 bg-white"
                         />
                       )}
-                      <figcaption className="mt-2 text-center text-xs italic text-slate-500">
-                        <strong className="not-italic text-slate-700 dark:text-slate-300">Figure {fig.number}.</strong> {fig.caption}
+                      <figcaption className="mt-2.5 text-center text-[13px] italic text-slate-500 dark:text-slate-400">
+                        <strong className="not-italic text-slate-700 dark:text-slate-300 print-ink">Figure {fig.number}.</strong> {fig.caption}
                       </figcaption>
                     </figure>
                   ))}
@@ -244,19 +302,19 @@ export default function DIDDocument({ did }: Props) {
 
             {/* Appendices */}
             {did.appendix_pages && did.appendix_pages.length > 0 && (
-              <section className="mb-10">
+              <section className="mb-12">
                 <SectionLabel>Appendices</SectionLabel>
-                <div className="space-y-8">
+                <div className="mt-6 flex flex-col gap-10">
                   {did.appendix_pages.map((appendix, i) => (
-                    <figure key={i}>
+                    <figure key={i} className="m-0">
                       {appendix.image_data && (
                         <img
                           src={appendix.image_data}
                           alt={appendix.label}
-                          className="max-w-full h-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
+                          className="block max-w-full h-auto rounded-[4px] border border-slate-200 dark:border-slate-700 bg-white"
                         />
                       )}
-                      <figcaption className="mt-2 text-center text-xs text-slate-500">
+                      <figcaption className="mt-2.5 text-center text-[13px] text-slate-500 dark:text-slate-400">
                         {appendix.label}
                       </figcaption>
                     </figure>
@@ -266,16 +324,30 @@ export default function DIDDocument({ did }: Props) {
             )}
 
             {/* Document Footer */}
-            <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
-              <span className="font-mono">Schema v{did._schema_version}</span>
+            <div className="print-doc-footer pt-8 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap justify-between items-baseline gap-2 text-[11.5px] text-slate-400">
+              <span className="font-mono text-[11px]">Schema v{did._schema_version}</span>
               <span>
                 Community-maintained · Verify against{' '}
-                <a href="https://assist.dla.mil" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+                <a href="https://assist.dla.mil" target="_blank" rel="noopener noreferrer" className="text-emerald-700 dark:text-emerald-400 hover:underline print-link">
                   ASSIST
                 </a>
               </span>
             </div>
           </article>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot className="print-page-spacer-bottom">
+              <tr>
+                <td><div className="print-spacer-bottom" /></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          {/* Discrete repeating PDF footer */}
+          <div className="print-only-footer" aria-hidden="true">
+            {printFooter}
+          </div>
 
           {/* Site Footer */}
           <footer className="no-print mt-12 border-t border-slate-200/70 pt-6 text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-400 flex flex-wrap items-center justify-between gap-3">

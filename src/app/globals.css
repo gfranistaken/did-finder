@@ -82,36 +82,119 @@ body {
 
 /* Document body responsive padding */
 .did-doc-body {
-  padding: 40px 48px 56px;
+  padding: 64px 80px 72px;
 }
 
 @media (max-width: 640px) {
   .did-doc-body {
-    padding: 24px 18px 40px;
+    padding: 32px 20px 48px;
   }
+}
+
+/* Screen defaults for print-only wrappers */
+.print-frame-table,
+.print-frame-tbody,
+.print-frame-tr,
+.print-frame-td {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.print-page-spacer-top,
+.print-page-spacer-bottom,
+.print-only-footer {
+  display: none;
 }
 
 /* Print styles */
 @media print {
   @page {
     size: letter;
-    margin: 1in 1.1in;
+    margin: 0;
   }
 
   .no-print {
     display: none !important;
   }
 
+  .print-frame-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-page-spacer-top {
+    display: table-header-group !important;
+  }
+
+  .print-page-spacer-bottom {
+    display: table-footer-group !important;
+  }
+
+  .print-frame-tbody {
+    display: table-row-group !important;
+  }
+
+  .print-frame-tr {
+    display: table-row !important;
+  }
+
+  .print-frame-td {
+    display: table-cell !important;
+    padding: 0 1.05in !important;
+  }
+
+  .print-spacer-top {
+    height: 0.9in;
+  }
+
+  .print-spacer-bottom {
+    height: 0.9in;
+  }
+
+  .print-only-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0.38in;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 7.5pt;
+    font-weight: 400;
+    color: #94a3b8;
+    letter-spacing: 0.01em;
+  }
+
+  html,
   body,
-  .dark body {
+  .dark,
+  .dark body,
+  .print-page-shell {
     background: white !important;
     color: #0f172a !important;
+    min-height: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
+  .print-layout-container,
+  .print-main {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background: white !important;
+  }
+
+  /* Remove card chrome — document fills the printable page */
   .print-doc {
     max-width: 100% !important;
+    width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;
@@ -123,11 +206,78 @@ body {
     line-height: 1.65 !important;
   }
 
+  .print-doc .print-docnum {
+    font-size: 9pt !important;
+    letter-spacing: 0.06em !important;
+    margin-bottom: 10pt !important;
+    color: #3d594d !important;
+  }
+
   .print-doc h1 {
     font-size: 22pt !important;
     letter-spacing: -0.025em !important;
     line-height: 1.15 !important;
     margin-bottom: 10pt !important;
+    max-width: none !important;
+    color: #0f172a !important;
+  }
+
+  .print-doc .print-summary {
+    max-width: none !important;
+    color: #475569 !important;
+  }
+
+  .print-doc .print-ink {
+    color: #0f172a !important;
+  }
+
+  .print-doc .print-body-text {
+    color: #334155 !important;
+  }
+
+  .print-doc .print-section-label {
+    color: #64748b !important;
+  }
+
+  .print-doc .print-dist-banner {
+    background: #f4f7f5 !important;
+    border-left-color: #4a6b5d !important;
+    color: #2a3c35 !important;
+  }
+
+  .print-doc .print-chip {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+  }
+
+  .print-doc .print-req-num-top {
+    color: #3d594d !important;
+  }
+
+  .print-doc .print-req-num-sub {
+    color: #64748b !important;
+  }
+
+  .print-doc .print-link {
+    color: #3d594d !important;
+  }
+
+  .print-doc .print-tailorable {
+    background: #fef3e0 !important;
+    color: #b45309 !important;
+  }
+
+  .print-doc .print-doc-footer {
+    border-top-color: #cbd5e1 !important;
+    color: #64748b !important;
+  }
+
+  .print-doc [class*="border-l-"] {
+    border-left-color: #cbd5e1 !important;
+  }
+
+  .print-doc .print-dist-banner[class*="border-l-"] {
+    border-left-color: #4a6b5d !important;
   }
 
   .print-doc h2 {
@@ -135,7 +285,8 @@ body {
     page-break-after: avoid;
   }
 
-  .print-doc > div > div {
+  .print-doc .print-req-block,
+  .print-doc figure {
     break-inside: avoid;
     page-break-inside: avoid;
   }
