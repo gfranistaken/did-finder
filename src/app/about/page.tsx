@@ -16,6 +16,21 @@ export const metadata: Metadata = {
       'Open-source, machine-readable reference for U.S. defense Data Item Descriptions (DIDs).',
     url: 'https://didfinder.com/about',
     type: 'website',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'DIDfinder.com — Open Source Data Item Descriptions',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About — DIDfinder.com',
+    description:
+      'Open-source, machine-readable reference for U.S. defense Data Item Descriptions (DIDs).',
+    images: ['/og.png'],
   },
 };
 

@@ -14,6 +14,20 @@ export const metadata: Metadata = {
     description: 'Unofficial resource disclaimer for DIDfinder.com.',
     url: 'https://didfinder.com/disclaimer',
     type: 'website',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'DIDfinder.com — Open Source Data Item Descriptions',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Disclaimer — DIDfinder.com',
+    description: 'Unofficial resource disclaimer for DIDfinder.com.',
+    images: ['/og.png'],
   },
 };
 
