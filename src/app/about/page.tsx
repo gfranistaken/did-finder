@@ -1,10 +1,22 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteSidebar from '@/components/SiteSidebar';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'About — DIDfinder.com',
-  description: 'What DIDfinder is, why it exists, and how to contribute.',
+  description:
+    'Learn what U.S. DoD Data Item Descriptions (DIDs) are, how DIDfinder converts them into searchable HTML, Markdown, and JSON, and how to contribute.',
+  alternates: {
+    canonical: 'https://didfinder.com/about',
+  },
+  openGraph: {
+    title: 'About — DIDfinder.com',
+    description:
+      'Open-source, machine-readable reference for U.S. defense Data Item Descriptions (DIDs).',
+    url: 'https://didfinder.com/about',
+    type: 'website',
+  },
 };
 
 export default function AboutPage() {

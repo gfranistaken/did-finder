@@ -29,9 +29,10 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 interface Props {
   did: DIDDocumentData;
+  linkedSlugs?: Record<string, string>;
 }
 
-export default function DIDDocument({ did }: Props) {
+export default function DIDDocument({ did, linkedSlugs = {} }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [printFooter, setPrintFooter] = useState('');
 
@@ -84,6 +85,14 @@ export default function DIDDocument({ did }: Props) {
             </Link>
 
             <div className="flex items-center gap-2">
+              <a
+                href={`/did/${did.slug}.md`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+                title="View clean Markdown version for AI & LLMs"
+              >
+                <span className="font-mono text-[11px] opacity-75">.md</span>
+                <span>Markdown</span>
+              </a>
               <a
                 href={`https://github.com/gfranistaken/did-data/blob/master/dids/${(did._filename ?? `${did.document_number} ${did.title}.json`).split('/').map(encodeURIComponent).join('/')}`}
                 target="_blank"
@@ -179,14 +188,24 @@ export default function DIDDocument({ did }: Props) {
                 </div>
                 {did.supersedes && did.supersedes.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
-                    {did.supersedes.map((s) => (
-                      <span
-                        key={s}
-                        className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
-                      >
-                        {s}
-                      </span>
-                    ))}
+                    {did.supersedes.map((s) =>
+                      linkedSlugs[s] ? (
+                        <Link
+                          key={s}
+                          href={`/did/${linkedSlugs[s]}`}
+                          className="print-chip rounded-[4px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300 transition-colors"
+                        >
+                          {s}
+                        </Link>
+                      ) : (
+                        <span
+                          key={s}
+                          className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
+                        >
+                          {s}
+                        </span>
+                      )
+                    )}
                   </div>
                 ) : (
                   <span className="text-[13px] text-slate-400 dark:text-slate-500">—</span>
@@ -198,14 +217,24 @@ export default function DIDDocument({ did }: Props) {
                 </div>
                 {did.related_dids && did.related_dids.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
-                    {did.related_dids.map((r) => (
-                      <span
-                        key={r}
-                        className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
-                      >
-                        {r}
-                      </span>
-                    ))}
+                    {did.related_dids.map((r) =>
+                      linkedSlugs[r] ? (
+                        <Link
+                          key={r}
+                          href={`/did/${linkedSlugs[r]}`}
+                          className="print-chip rounded-[4px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300 transition-colors"
+                        >
+                          {r}
+                        </Link>
+                      ) : (
+                        <span
+                          key={r}
+                          className="print-chip rounded-[4px] bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[12.5px] font-[450] text-slate-600 dark:text-slate-300"
+                        >
+                          {r}
+                        </span>
+                      )
+                    )}
                   </div>
                 ) : (
                   <span className="text-[13px] text-slate-400 dark:text-slate-500">—</span>
@@ -353,6 +382,7 @@ export default function DIDDocument({ did }: Props) {
           <footer className="no-print mt-12 border-t border-slate-200/70 pt-6 text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-400 flex flex-wrap items-center justify-between gap-3">
             <span>DIDfinder.com — Sister site to <a href="https://workstatement.com" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 hover:underline">WorkStatement.com</a></span>
             <div className="flex items-center gap-4">
+              <a href="/llms.txt" className="font-mono hover:text-emerald-600 dark:hover:text-emerald-400">llms.txt</a>
               <Link href="/about" className="hover:text-emerald-600 dark:hover:text-emerald-400">About</Link>
               <Link href="/disclaimer" className="hover:text-emerald-600 dark:hover:text-emerald-400">Disclaimer</Link>
               <a href="https://assist.dla.mil" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 dark:hover:text-emerald-400">ASSIST ↗</a>

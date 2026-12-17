@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "fetch-data": "node scripts/fetch-data.mjs",
-    "prebuild": "node scripts/fetch-data.mjs",
+    "generate-ai-assets": "node scripts/generate-ai-assets.mjs",
+    "prebuild": "node scripts/fetch-data.mjs && node scripts/generate-ai-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

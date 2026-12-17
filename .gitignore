@@ -45,3 +45,5 @@ SETUP_GUIDE.md
 # Local dev sample data (production data lives in gfranistaken/did-data)
 /src/data/
 /public/figures/
+/public/did/
+/public/llms.txt

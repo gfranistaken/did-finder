@@ -1,9 +1,20 @@
+import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteSidebar from '@/components/SiteSidebar';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Disclaimer — DIDfinder.com',
-  description: 'Unofficial resource disclaimer for DIDfinder.com.',
+  description:
+    'Unofficial resource disclaimer for DIDfinder.com. Always verify DoD Data Item Descriptions against DLA ASSIST.',
+  alternates: {
+    canonical: 'https://didfinder.com/disclaimer',
+  },
+  openGraph: {
+    title: 'Disclaimer — DIDfinder.com',
+    description: 'Unofficial resource disclaimer for DIDfinder.com.',
+    url: 'https://didfinder.com/disclaimer',
+    type: 'website',
+  },
 };
 
 export default function DisclaimerPage() {

@@ -226,6 +226,8 @@ export default function SearchPage({ dids }: Props) {
                 <a href="https://assist.dla.mil" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 dark:hover:text-emerald-400">
                   ASSIST ↗
                 </a>
+                <a href="/llms.txt" className="font-mono hover:text-emerald-600 dark:hover:text-emerald-400">llms.txt</a>
+                <a href="/sitemap.xml" className="hover:text-emerald-600 dark:hover:text-emerald-400">Sitemap</a>
                 <Link href="/about" className="hover:text-emerald-600 dark:hover:text-emerald-400">About</Link>
                 <Link href="/disclaimer" className="hover:text-emerald-600 dark:hover:text-emerald-400">Disclaimer</Link>
               </nav>

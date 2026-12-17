@@ -10,15 +10,45 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://didfinder.com'),
-  title: 'DIDfinder.com — Open Source Data Item Descriptions',
+  title: {
+    default: 'DIDfinder.com — Open Source Data Item Descriptions',
+    template: '%s',
+  },
   description:
-    'A community-maintained, machine-readable repository of DoD Data Item Descriptions (DIDs). Search, browse, and export defense DIDs — sister site to WorkStatement.com.',
+    'A community-maintained, machine-readable repository of U.S. DoD Data Item Descriptions (DIDs) for CDRLs and DD Form 1423. Search, browse, and export defense DIDs in HTML, Markdown, JSON, and PDF.',
+  keywords: [
+    'Data Item Description',
+    'DID',
+    'DoD DID',
+    'CDRL',
+    'DD Form 1423',
+    'ASSIST database',
+    'Defense Standardization Program',
+    'SOW',
+    'PWS',
+    'defense acquisition',
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: 'https://didfinder.com',
+  },
   icons: {
     icon: '/didfinder-favicon.svg',
   },
   openGraph: {
     title: 'DIDfinder.com — Open Source Data Item Descriptions',
-    description: 'Search, browse, and export DoD Data Item Descriptions.',
+    description:
+      'Search, browse, and export U.S. DoD Data Item Descriptions (DIDs) for CDRLs in HTML, Markdown, JSON, and PDF.',
     url: 'https://didfinder.com',
     siteName: 'DIDfinder.com',
     type: 'website',
@@ -34,7 +64,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'DIDfinder.com — Open Source Data Item Descriptions',
-    description: 'Search, browse, and export DoD Data Item Descriptions.',
+    description:
+      'Search, browse, and export U.S. DoD Data Item Descriptions (DIDs) for CDRLs.',
     images: ['/og.png'],
   },
 };
